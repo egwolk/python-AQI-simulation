@@ -39,7 +39,6 @@ transposed_features = np.transpose(features)
 weights = np.random.rand(4, 1)
 
 print(np.dot(features, weights))
-print()
 
 print(f"Original AQI values: {target}")
 cleanedAQI = target[target != -999]
@@ -73,10 +72,10 @@ print(f"Average CO2 (ppm) after cleaning: {np.mean(clean_data[:,2])}")
 print(f"Average Noise (dB) after cleaning: {np.mean(clean_data[:,3])}")
 print()
 
-print(f"Index of Highest AQI: {clean_data[:,4]}")
-print(f"Value of Highest AQI: {np.argmax(clean_data[:,4])}")
+print(f"Index of Highest AQI: {np.argmax(clean_data[:,4])}")
+print(f"Value of Highest AQI: {np.max(clean_data[:,4])}")
 print(f"Index of Lowest AQI: {np.argmin(clean_data[:,4])}")
-print(f"Value of Lowest AQI: {clean_data[np.argmin(clean_data[:,4])]}")
+print(f"Value of Lowest AQI: {np.min(clean_data[:,4])}")
 print()
 
 print("Worst Pollution Event Details (Temperature, Humidity, CO2, Noise, AQI):")
